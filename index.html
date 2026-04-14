@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Market Overview - Pro Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-chart-line"></i>
+                <h2>ProView</h2>
+            </div>
+            
+            <nav class="nav-menu">
+                <p class="section-title">MARKETS</p>
+                <button class="nav-item active" data-asset="AAPL">
+                    <i class="fa-solid fa-apple-whole"></i> <span>Stocks (AAPL)</span>
+                </button>
+                <button class="nav-item" data-asset="OANDA:XAUUSD">
+                    <i class="fa-solid fa-coins"></i> <span>Gold (XAUUSD)</span>
+                </button>
+                <button class="nav-item" data-asset="BINANCE:BTCUSD">
+                    <i class="fa-brands fa-bitcoin"></i> <span>Crypto (BTCUSD)</span>
+                </button>
+                <button class="nav-item" data-asset="OANDA:EURUSD">
+                    <i class="fa-solid fa-money-bill-trend-up"></i> <span>Forex (EURUSD)</span>
+                </button>
+
+                <!-- Status indicator -->
+                <div class="status-container">
+                    <div class="status-dot"></div>
+                    <span>Live Market Data</span>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div>
+                    <h1 id="current-asset-title">Current Asset: Apple Inc. (AAPL)</h1>
+                    <p class="subtitle">Multi-Timeframe Analysis Grid</p>
+                </div>
+            </header>
+
+            <div class="charts-grid">
+                <!-- 1m -->
+                <div class="chart-card">
+                    <div class="chart-header clickable-header" data-interval="1">
+                        <div>
+                            <span class="tf-badge">1m</span>
+                            <span class="tf-desc">Micro Scalping</span>
+                        </div>
+                        <i class="fa-solid fa-expand expand-icon" title="View Fullscreen Analysis"></i>
+                    </div>
+                    <div class="chart-container" id="chart-1m"></div>
+                </div>
+
+                <!-- 5m -->
+                <div class="chart-card">
+                    <div class="chart-header clickable-header" data-interval="5">
+                        <div>
+                            <span class="tf-badge">5m</span>
+                            <span class="tf-desc">Intraday Entry</span>
+                        </div>
+                        <i class="fa-solid fa-expand expand-icon" title="View Fullscreen Analysis"></i>
+                    </div>
+                    <div class="chart-container" id="chart-5m"></div>
+                </div>
+
+                <!-- 15m -->
+                <div class="chart-card">
+                    <div class="chart-header clickable-header" data-interval="15">
+                        <div>
+                            <span class="tf-badge">15m</span>
+                            <span class="tf-desc">Short-term Trend</span>
+                        </div>
+                        <i class="fa-solid fa-expand expand-icon" title="View Fullscreen Analysis"></i>
+                    </div>
+                    <div class="chart-container" id="chart-15m"></div>
+                </div>
+
+                <!-- 1H -->
+                <div class="chart-card">
+                    <div class="chart-header clickable-header" data-interval="60">
+                        <div>
+                            <span class="tf-badge">1h</span>
+                            <span class="tf-desc">Mid-term Structure</span>
+                        </div>
+                        <i class="fa-solid fa-expand expand-icon" title="View Fullscreen Analysis"></i>
+                    </div>
+                    <div class="chart-container" id="chart-1h"></div>
+                </div>
+
+                <!-- 4H -->
+                <div class="chart-card">
+                    <div class="chart-header clickable-header" data-interval="240">
+                        <div>
+                            <span class="tf-badge">4h</span>
+                            <span class="tf-desc">Macro Trend</span>
+                        </div>
+                        <i class="fa-solid fa-expand expand-icon" title="View Fullscreen Analysis"></i>
+                    </div>
+                    <div class="chart-container" id="chart-4h"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- TradingView Script -->
+    <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

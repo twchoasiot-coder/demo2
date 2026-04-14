@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Frame Analysis - Pro Dashboard</title>
+    <meta name="description" content="Advanced technical analysis with interactive multi-timeframe capability.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="analysis-layout">
+        <!-- Top Header -->
+        <header class="analysis-header">
+            <div class="header-left">
+                <button class="btn-back" id="btn-back">
+                    <i class="fa-solid fa-arrow-left"></i> Dashboard
+                </button>
+                <div class="analysis-title" id="page-title">Time Frame Analysis</div>
+            </div>
+            <div class="header-right">
+                <input type="text" id="symbol-input" class="symbol-selector" placeholder="Search Symbol (e.g. AAPL)">
+            </div>
+        </header>
+
+        <div class="analysis-body">
+            <!-- Main Chart Area -->
+            <main class="main-chart-area">
+                <div class="chart-wrapper" id="tv_chart_container">
+                    <!-- TradingView Widget will load here -->
+                </div>
+            </main>
+
+            <!-- Right Sidebar: Tools & Indicators -->
+            <aside class="tools-sidebar">
+                
+                <!-- Section 1: Recommended Tools -->
+                <div class="sidebar-section">
+                    <div class="section-title">Recommended Tools</div>
+                    
+                    <div class="tool-item">
+                        <div class="tool-header">
+                            <span class="tool-name">Trend Line</span>
+                            <i class="fa-solid fa-arrow-trend-up" style="color: var(--text-muted)"></i>
+                        </div>
+                        <p class="tool-desc">Identify the primary direction of the price movement on this timeframe.</p>
+                        <button class="btn-apply" onclick="alert('To use Trend Line, select it from the left toolbar of the chart. (TradingView API requires manual selection for basic widgets)')">How to use</button>
+                    </div>
+
+                    <div class="tool-item">
+                        <div class="tool-header">
+                            <span class="tool-name">Fibonacci Retracement</span>
+                            <i class="fa-solid fa-water" style="color: var(--text-muted)"></i>
+                        </div>
+                        <p class="tool-desc">Find potential support and resistance levels during a pullback.</p>
+                        <button class="btn-apply" onclick="alert('Select Fibonacci Retracement from the left toolbar of the chart.')">How to use</button>
+                    </div>
+                </div>
+
+                <!-- Section 2: Popular Indicators -->
+                <div class="sidebar-section">
+                    <div class="section-title">Popular Indicators</div>
+
+                    <div class="tool-item">
+                        <div class="tool-header">
+                            <span class="tool-name">RSI (14)</span>
+                            <label class="switch">
+                                <input type="checkbox" data-indicator="RSI@tv-basicstudies" class="indicator-toggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <p class="tool-desc">Measures the speed and change of price movements. Great for spotting overbought/oversold conditions on this timeframe.</p>
+                    </div>
+
+                    <div class="tool-item">
+                        <div class="tool-header">
+                            <span class="tool-name">MACD</span>
+                            <label class="switch">
+                                <input type="checkbox" data-indicator="MACD@tv-basicstudies" class="indicator-toggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <p class="tool-desc">Trend-following momentum indicator that shows the relationship between two moving averages.</p>
+                    </div>
+
+                    <div class="tool-item">
+                        <div class="tool-header">
+                            <span class="tool-name">Bollinger Bands</span>
+                            <label class="switch">
+                                <input type="checkbox" data-indicator="BB@tv-basicstudies" class="indicator-toggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <p class="tool-desc">Characterize the prices and volatility over time. Ideal for breakout setups.</p>
+                    </div>
+                    
+                    <p style="font-size: 11px; color: var(--text-muted); margin-top: 16px; text-align: center;">
+                        Note: Toggling indicators will reload the chart view.
+                    </p>
+                </div>
+
+            </aside>
+        </div>
+    </div>
+
+    <!-- TradingView Script -->
+    <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+    <script src="analysis.js"></script>
+</body>
+</html>
